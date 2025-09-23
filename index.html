@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Information Form</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      padding: 30px;
+    }
+
+    .container {
+      background-color: #fff;
+      max-width: 600px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Student Information Form</h2>
+    <form id="studentForm">
+      <label for="name">Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="age">Age:</label>
+      <input type="number" id="age" min="1" max="150" required>
+
+      <label for="dob">Date of Birth:</label>
+      <input type="date" id="dob" required>
+
+      <label for="bloodGroup">Blood Group:</label>
+      <select id="bloodGroup" required>
+        <option value="">--Select--</option>
+        <option value="A+">A+</option>
+        <option value="A−">A−</option>
+        <option value="B+">B+</option>
+        <option value="B−">B−</option>
+        <option value="O+">O+</option>
+        <option value="O−">O−</option>
+        <option value="AB+">AB+</option>
+        <option value="AB−">AB−</option>
+      </select>
+
+      <label for="college">College:</label>
+      <input type="text" id="college" required>
+
+      <label for="university">University:</label>
+      <input type="text" id="university" required>
+
+      <label for="year">Year:</label>
+      <select id="year" required>
+        <option value="">--Select Year--</option>
+        <option value="First Year">First Year</option>
+        <option value="Second Year">Second Year</option>
+        <option value="Third Year">Third Year</option>
+        <option value="Fourth Year">Fourth Year</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="from">From (Hometown):</label>
+      <input type="text" id="from" required>
+
+      <label for="skill">Skill(s):</label>
+      <input type="text" id="skill" placeholder="e.g., HTML, CSS, JavaScript">
+
+      <label for="experience">Experience:</label>
+      <textarea id="experience" rows="4" placeholder="Describe your experience..."></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById('studentForm').addEventListener('submit', function(event) {
+      event.preventDefault(); // Prevent form from refreshing the page
+
+      // Get values
+      const name = document.getElementById('name').value;
+      const age = document.getElementById('age').value;
+      const dob = document.getElementById('dob').value;
+      const bloodGroup = document.getElementById('bloodGroup').value;
+      const college = document.getElementById('college').value;
+      const university = document.getElementById('university').value;
+      const year = document.getElementById('year').value;
+      const from = document.getElementById('from').value;
+      const skill = document.getElementById('skill').value;
+      const experience = document.getElementById('experience').value;
+
+      // Display collected data
+      alert(
+        `Submitted Information:\n\n` +
+        `Name: ${name}\n` +
+        `Age: ${age}\n` +
+        `Date of Birth: ${dob}\n` +
+        `Blood Group: ${bloodGroup}\n` +
+        `College: ${college}\n` +
+        `University: ${university}\n` +
+        `Year: ${year}\n` +
+        `From: ${from}\n` +
+        `Skill(s): ${skill}\n` +
+        `Experience: ${experience}`
+      );
+    });
+  </script>
+
+</body>
+</html>
